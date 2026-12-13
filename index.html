@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Tripbook</title>
+  <link rel="icon" href="assets/icons/compass.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="./"><img width="36" height="36" src="assets/icons/compass.svg" alt="">Tripbook</a>
+    <button id="share" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 12v7q0 2 2 2h10q2 0 2-2v-7"/></svg>Share</button>
+  </div></header>
+  <div class="wrap">
+    <nav id="places" aria-label="Destinations"></nav>
+    <main id="content"><noscript>Enable JavaScript to load the itinerary.</noscript></main>
+  </div>
+  <dialog aria-labelledby="shareTitle">
+    <h2 id="shareTitle">Share itinerary</h2>
+    <input aria-label="Link to current itinerary" readonly>
+    <div class="bar"><button id="close">Close</button><button id="copy">Copy link</button></div>
+    <div role="status"></div>
+  </dialog>
+</body>
+</html>

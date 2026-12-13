@@ -1,0 +1,7 @@
+{
+  "destinations": [
+    { "id": "madrid", "name": "Madrid", "country": "Spain", "flag": "es", "timezone": "Europe/Madrid" },
+    { "id": "china", "name": "China", "flag": "cn", "timezone": "Asia/Shanghai" },
+    { "id": "barcelona", "name": "Barcelona", "country": "Spain", "flag": "es", "timezone": "Europe/Madrid" }
+  ]
+}

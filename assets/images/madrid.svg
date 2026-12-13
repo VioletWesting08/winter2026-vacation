@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 176">
+ <g fill="none" stroke="#788d83" stroke-width="1.5" opacity=".75">
+ <circle cx="52" cy="83" r="36"/><circle cx="52" cy="83" r="29" stroke-dasharray="2 3"/>
+ <path transform="rotate(-32 52 83)" fill="#788d83" d="m32 73 8 7 9-1-8-15 5 1 12 14q17-1 17 4t-17 4L46 101l-5 1 8-15-9-1-8 7h-3l4-10-4-10z"/>
+ <path d="M82 73q19-11 38 0t38 0M86 83q17-11 36 0t38 0M82 93q19-11 38 0t38 0"/></g>
+ <g transform="rotate(7 189 88)">
+ <rect x="116" y="19" width="144" height="138" fill="#fffdf3" stroke="#fffdf3" stroke-width="9" stroke-dasharray="6 4"/>
+ <path fill="#a9d4cf" d="M122 25h132v126H122z"/>
+ <circle fill="#ffcb78" cx="161" cy="64" r="26"/>
+ <path fill="#fff4db" d="M125 55h45q-5-6-12-5-9-13-18 0-10-2-15 5M203 69h46q-7-7-13-5-9-12-17 0-10-1-16 5"/>
+ <path stroke="#235552" fill="none" d="M224 40q4-2 7 2 2-5 6-5m-30 11q4-2 6 2 2-5 6-5"/>
+ <path fill="#699f93" d="M122 97v-17l12 5 12-8 18 8 17-16 22 10 10-4 24 12 17-7v45H122z"/>
+ <g fill="#ffdfaa" stroke="#713f30" stroke-width="1.2"><path fill="#1e5651" d="M172 78q-2-19 12-23l4-16 4 16q15 5 12 23z"/>
+  <path d="M175 77q1-16 13-22-5 10-5 22m8 0q1-14-3-22 12 6 13 22" fill="#d98659"/>
+  <path d="M123 120V94h130v26M165 120V78h46v42"/>
+  <path fill="#ce6645" d="M164 82v-7h48v7zm-41 11 14-6h101l15 6z"/><g transform="translate(136)"><path d="M0 120V69h22v51M-2 75h26v4H-2z"/><path fill="#275750" d="M-2 69 8 56l3-21 3 21 10 13z"/><path fill="#82452e" d="M7 91v-6a4 4 0 0 1 8 0v6z"/></g><g transform="translate(218)"><path d="M0 120V69h22v51M-2 75h26v4H-2z"/><path fill="#275750" d="M-2 69 8 56l3-21 3 21 10 13z"/><path fill="#82452e" d="M7 91v-6a4 4 0 0 1 8 0v6z"/></g><path fill="#924e36" d="M170 94v-6h3v6z"/><path fill="#924e36" d="M178 94v-6h3v6z"/><path fill="#924e36" d="M186 94v-6h3v6z"/><path fill="#924e36" d="M194 94v-6h3v6z"/><path fill="#924e36" d="M202 94v-6h3v6z"/><path fill="#924e36" d="M210 94v-6h3v6z"/><path d="m162 99 26-9 26 9z"/><path fill="#844532" d="M126 115v-12h3v12z"/><path fill="#844532" d="M134 115v-12h3v12z"/><path fill="#844532" d="M142 115v-12h3v12z"/><path fill="#844532" d="M150 115v-12h3v12z"/><path fill="#844532" d="M158 115v-12h3v12z"/><path fill="#844532" d="M166 115v-12h3v12z"/><path fill="#844532" d="M174 115v-12h3v12z"/><path fill="#844532" d="M182 115v-12h3v12z"/><path fill="#844532" d="M190 115v-12h3v12z"/><path fill="#844532" d="M198 115v-12h3v12z"/><path fill="#844532" d="M206 115v-12h3v12z"/><path fill="#844532" d="M214 115v-12h3v12z"/><path fill="#844532" d="M222 115v-12h3v12z"/><path fill="#844532" d="M230 115v-12h3v12z"/><path fill="#844532" d="M238 115v-12h3v12z"/><path fill="#844532" d="M246 115v-12h3v12z"/></g><path fill="#175852" d="M122 151V97q15-10 21 9 14-7 17 12h53q4-16 16-10 6-19 25-14v57z"/>
+ <text x="189" y="141" font-size="13" letter-spacing="2" fill="#fff3d8" font-weight="bold" font-family="serif" text-anchor="middle">MADRID</text></g></svg>

@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const load = id => JSON.parse(readFileSync(new URL("../data/" + id + ".json",import.meta.url)));
+const checkId = (id, seen) => {
+  assert.equal(typeof id,"string");
+  assert.match(id,/^[a-z0-9_-]+$/);
+  assert(!seen.has(id), "Duplicate id: " + id);
+  seen.add(id);
+};
+function checkDate(value) {
+  if (value == null) return;
+  assert.match(value,/^\d{4}-\d\d-\d\d$/);
+  assert.equal(new Date(value).toISOString().slice(0,10),value);
+}
+function checkUrl(value) {
+  const url = new URL(value);
+  assert(["http:","https:"].includes(url.protocol) && !url.username && !url.password);
+}
+
+const {destinations} = load("trip");
+assert(destinations.length);
+const ids = new Set();
+for (const place of destinations) {
+  checkId(place.id,ids);
+  assert(place.name.trim());
+  if (place.timezone) new Intl.DateTimeFormat("en",{timeZone:place.timezone});
+  const data = load(place.id);
+  checkDate(data.startDate);
+  checkDate(data.endDate);
+  if (data.startDate && data.endDate) assert(data.startDate <= data.endDate);
+  assert(Array.isArray(data.notes) && data.notes.every(n => typeof n === "string"));
+  assert(Array.isArray(data.days));
+  const days = new Set(), activities = new Set();
+  let previous = data.startDate;
+  for (const day of data.days) {
+    checkId(day.id,days);
+    checkDate(day.date);
+    if (day.date) {
+      if (previous) assert(previous <= day.date);
+      if (data.endDate) assert(day.date <= data.endDate);
+      previous = day.date;
+    }
+    assert(Array.isArray(day.activities));
+    let start = "";
+    for (const item of day.activities) {
+      if (item.id != null) checkId(item.id,activities);
+      if (item.status) assert(["pending","confirmed","tentative"].includes(item.status));
+      for (const t of [item.startTime,item.endTime]) {
+        if (t) assert.match(t,/^([01]\d|2[0-3]):[0-5]\d$/);
+      }
+      if (item.startTime) {
+        assert(item.startTime >= start);
+        start = item.startTime;
+      }
+      for (const key of ["websiteUrl","googleMapsUrl","reservationUrl"]) {
+        if (item[key]) checkUrl(item[key]);
+      }
+      for (const link of item.navigationUrls ?? []) {
+        assert(link.label.trim());
+        checkUrl(link.url);
+      }
+    }
+  }
+  console.log(place.name, days.size, "days,", activities.size, "activity IDs");
+}
