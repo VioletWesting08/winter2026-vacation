@@ -38,11 +38,11 @@ Add a destination to trip.json and create its data file with the same structure.
 
 Use Node.js 20+ for `node tests/validate.mjs` and `node --check js/app.js`. The validator checks JSON, IDs, date order, local times, statuses and external links.
 
-For repeatable browser checks, install Python Playwright in a development environment with `python3 -m pip install playwright` and run `python3 -m playwright install chromium` if Chromium is unavailable. Run `python3 tests/browser.py` at the repository root. It serves a temporary /vacation/ project path and uses browser-only fixtures to test day links, time display, statuses, missing fields and retry behavior at 320, 390, 620 and 1280 pixels. These tools are only for development.
+For repeatable browser checks, install Python Playwright in a development environment with `python3 -m pip install playwright` and run `python3 -m playwright install chromium` if Chromium is unavailable. Run `python3 tests/browser.py` at the repository root. It serves a temporary /winter2026-vacation/ project path and uses browser-only fixtures to test day links, time display, statuses, missing fields and retry behavior at 320, 390, 620 and 1280 pixels. These tools are only for development.
 
 ## Publish on GitHub Pages
 
-1. Create an empty public GitHub repository named `vacation` under `VioletWesting08`. Skip automatic README, license and .gitignore creation.
-2. From the committed repository, add the remote if absent with `git remote add origin https://github.com/VioletWesting08/vacation.git`. Run `git push -u origin main`. If using a source ZIP without .git, first extract it and run `git init -b main`, `git add .` and `git commit -m "Set up Tripbook"` in the folder containing index.html.
+1. Create an empty public GitHub repository named `winter2026-vacation` under `VioletWesting08`. Skip automatic README, license and .gitignore creation.
+2. From the committed repository, add the remote if absent with `git remote add origin https://github.com/VioletWesting08/winter2026-vacation.git`. Run `git push -u origin main`. If using a source ZIP without .git, first extract it and run `git init -b main`, `git add .` and `git commit -m "Set up Tripbook"` in the folder containing index.html.
 3. Open **Settings → Pages → Build and deployment**. Choose **Deploy from a branch**, select **main** and **/(root)** and click **Save**. Keep .nojekyll in the root.
-4. Wait for the Pages deployment in **Actions** to succeed. Open <https://violetwesting08.github.io/vacation/> and check the three destination links. Subsequent pushes to main republish automatically.
+4. Wait for the Pages deployment in **Actions** to succeed. Open <https://violetwesting08.github.io/winter2026-vacation/> and check the three destination links. Subsequent pushes to main republish automatically.

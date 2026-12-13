@@ -7,8 +7,8 @@ from playwright.sync_api import sync_playwright, expect
 
 class Project(SimpleHTTPRequestHandler):
     def translate_path(self, path):
-        if path.startswith("/vacation/"):
-            return super().translate_path(path[len("/vacation"):])
+        if path.startswith("/winter2026-vacation/"):
+            return super().translate_path(path[len("/winter2026-vacation"):])
         return "/nonexistent"
 
     def log_message(self, *args):
@@ -17,7 +17,7 @@ class Project(SimpleHTTPRequestHandler):
 
 server = ThreadingHTTPServer(("127.0.0.1", 0), Project)
 Thread(target=server.serve_forever, daemon=True).start()
-base = f"http://127.0.0.1:{server.server_port}/vacation/"
+base = f"http://127.0.0.1:{server.server_port}/winter2026-vacation/"
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=which("chromium"))
