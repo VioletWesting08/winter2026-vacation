@@ -28,11 +28,19 @@ All fields are optional. Use strings unless indicated. Omit unknown values.
 | `googleMapsUrl`, `websiteUrl`, `reservationUrl` | Public HTTP(S) links. Use public booking pages only. |
 | `navigationUrls` | Array of objects with `label` and `url` for local navigation providers |
 | `transportation`, `travelDuration`, `notes` | Directions, estimated travel time and logistical notes |
-| `status` | confirmed for verified plans, tentative for suggestions, pending for decisions or confirmation in progress |
+| `status` | confirmed, booked, fixed, planned, optional, tentative or pending |
+
+### Parallel activities and photos
+
+For simultaneous plans, give each activity the same `parallelGroup` slug, `startTime` and `endTime`. Add a short `participants` label to each, such as “One traveler” or “Other three travelers”. Keep the activities adjacent in chronological order. They share one timeline marker. Use `fixed` for an immovable commitment and `optional` for a choice. Other cards can also use `participants`, for example “Everyone”.
+
+An optional `image` object contains `src` (a local WebP, JPEG or PNG under assets/images/), `alt`, `caption`, `author`, `sourceUrl`, `license`, `licenseUrl` and a description of any `changes`. Set `illustrative` to true for representative photos. Verify reuse rights before committing. Tap a thumbnail to see the full frame and credits.
+
+The Madrid photos come from Wikimedia Commons. Each optimized copy retains its corresponding Creative Commons license. See [the Madrid data](data/madrid.json) for individual author, source, modifications and license links.
 
 ### Extending the site
 
-Add a destination to trip.json and create its data file with the same structure. Optional destination artwork goes in `assets/images/<id>.svg` and flags in `assets/icons/<flag>.svg`. Keep logistics in destination notes. The heading, schedule and activity renderers in js/app.js are independent functions. Future activity images can use local assets and alt text in the activity renderer. Map and calendar embeds are intentionally absent and require explicit approval.
+Add a destination to trip.json and create its data file with the same structure. Optional destination artwork goes in `assets/images/<id>.svg` and flags in `assets/icons/<flag>.svg`. Keep logistics in destination notes. The heading, schedule and activity renderers in js/app.js are independent functions. Photos use local assets and display credits when enlarged. Map and calendar embeds are intentionally absent and require explicit approval.
 
 ## Checks
 

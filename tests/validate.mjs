@@ -42,10 +42,28 @@ for (const place of destinations) {
       previous = day.date;
     }
     assert(Array.isArray(day.activities));
+    const slots = new Map();
     let start = "";
     for (const item of day.activities) {
       if (item.id != null) checkId(item.id,activities);
-      if (item.status) assert(["pending","confirmed","tentative"].includes(item.status));
+      if (item.status) assert(["pending","confirmed","tentative","planned","fixed","optional","booked"].includes(item.status));
+      if (item.parallelGroup) {
+        assert.match(item.parallelGroup,/^[a-z0-9_-]+$/);
+        assert(item.participants.trim() && item.startTime && item.endTime);
+        const span = item.startTime + "/" + item.endTime;
+        const slot = slots.get(item.parallelGroup) ?? {span,count:0};
+        assert.equal(slot.span,span);
+        slot.count++;
+        slots.set(item.parallelGroup,slot);
+      }
+      if (item.image) {
+        const photo = item.image;
+        assert.match(photo.src,/^assets\/images\/[a-z0-9_/-]+\.(webp|jpe?g|png)$/i);
+        assert(readFileSync(new URL("../" + photo.src,import.meta.url)).length);
+        for (const field of ["alt","caption","author","license"]) assert(photo[field].trim());
+        checkUrl(photo.sourceUrl);
+        checkUrl(photo.licenseUrl);
+      }
       for (const t of [item.startTime,item.endTime]) {
         if (t) assert.match(t,/^([01]\d|2[0-3]):[0-5]\d$/);
       }
@@ -61,6 +79,7 @@ for (const place of destinations) {
         checkUrl(link.url);
       }
     }
+    for (const slot of slots.values()) assert(slot.count >= 2, "Incomplete parallel group");
   }
   console.log(place.name, days.size, "days,", activities.size, "activity IDs");
 }

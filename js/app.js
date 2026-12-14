@@ -79,9 +79,67 @@ function date(value) {
   return d.toLocaleDateString("en-GB", {dateStyle:"medium", timeZone:"UTC"});
 }
 
-function renderActivity(parent, item) {
+function showPhoto(photo) {
+  const viewer = add(document.body, "dialog", "", "viewer");
+  viewer.setAttribute("aria-label", photo.caption);
+  const close = add(viewer, "button", "Close");
+  close.onclick = () => viewer.close();
+  viewer.onclose = () => viewer.remove();
+  const image = add(viewer, "img");
+  image.alt = photo.alt;
+  image.onerror = () => viewer.close();
+  image.src = photo.src;
+  add(viewer, "strong", photo.caption);
+  const credit = add(viewer, "div");
+  for (const [text, url] of [[photo.author,photo.sourceUrl],[photo.license,photo.licenseUrl]]) {
+    const link = add(credit, "a", text);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+  }
+  if (clean(photo.changes)) add(viewer, "small", photo.changes);
+  viewer.showModal();
+}
+
+function renderPhoto(card, photo) {
+  if (!photo || !["alt","caption","author","license"].every(key => clean(photo[key]))) return;
+  if (!/^assets\/images\/[a-z0-9_/-]+\.(webp|jpe?g|png)$/i.test(photo.src)) return;
+  if (![photo.sourceUrl,photo.licenseUrl].every(url => /^https?:\/\//i.test(url))) return;
+  const button = add(card, "button", "", "thumbnail");
+  button.setAttribute("aria-label", "Enlarge photo — " + photo.caption);
+  button.setAttribute("aria-haspopup", "dialog");
+  button.onclick = () => showPhoto(photo);
+  const image = add(button, "img");
+  image.loading = "lazy";
+  image.alt = photo.alt;
+  image.onerror = () => button.remove();
+  image.src = photo.src;
+  if (photo.illustrative) add(button, "span", "Illustrative");
+}
+
+function renderTimeline(timeline, activities) {
+  const groups = new Map();
+  for (const item of list(activities)) {
+    if (!item) continue;
+    const start = time(item.startTime);
+    const end = time(item.endTime);
+    if (!validId(item.parallelGroup) || !start || !end) {
+      renderActivity(timeline, item);
+      continue;
+    }
+    const key = [item.parallelGroup,start,end].join("/");
+    if (!groups.has(key)) {
+      const row = add(timeline, "li", "", "parallel");
+      add(row, "h3", start + " – " + end + " · At the same time");
+      groups.set(key, add(row, "div", "", "choices"));
+    }
+    renderActivity(groups.get(key), item, true);
+  }
+}
+
+function renderActivity(parent, item, parallel = false) {
   if (!item) return;
-  const row = document.createElement("li");
+  const row = document.createElement(parallel ? "div" : "li");
   const card = add(row, "article", "", "panel activity");
   const line = add(card, "div", "", "statusline");
   const start = time(item.startTime);
@@ -89,16 +147,19 @@ function renderActivity(parent, item) {
   const times = start ? [start,end].filter(Boolean).join(" – ") : end && "Until " + end;
   const category = clean(item.category);
   const status = clean(item.status);
-  if (category) {
-    line.append(icon(category), label(category));
+  if (category && !parallel) {
+    line.append(icon(category.split(" / ")[0]), label(category));
   }
-  const timing = [times,clean(item.timeWindow)].filter(Boolean).join(" · ");
+  if (clean(item.participants)) add(line, "strong", item.participants);
+  const timing = [parallel ? "" : times,clean(item.timeWindow)].filter(Boolean).join(" · ");
   if (timing) add(line, "span", timing);
-  if (["confirmed","tentative","pending"].includes(status)) {
+  if (["confirmed","tentative","pending","fixed","optional","booked","planned"].includes(status)) {
+    if (status === "fixed") card.classList.add("commitment");
     add(line, "span", label(status), "badge " + status);
   }
   if (!line.childNodes.length) line.remove();
   if (clean(item.title)) add(card, "h3", item.title);
+  renderPhoto(card, item.image);
   for (const [field, prefix] of [
     ["description",""], ["locationName",""], ["address",""],
     ["transportation","Getting there — "], ["travelDuration","Travel time — "], ["notes","Note — "]
@@ -172,7 +233,7 @@ function renderSchedule(place, data, dayId) {
     const heading = [date(active.date),clean(active.title)].filter(Boolean).join(" · ");
     if (heading) add(main,"h2",heading);
     const timeline = add(main,"ol");
-    for (const item of list(active.activities)) renderActivity(timeline,item);
+    renderTimeline(timeline, active.activities);
     if (!timeline.children.length) add(main,"p","No activities planned yet.","panel");
   }
   const notes = list(data.notes).map(clean).filter(Boolean);
@@ -196,6 +257,7 @@ let revision = 0;
 async function render() {
   const current = ++revision;
   dialog.close();
+  document.querySelector(".viewer")?.close();
   try {
     if (!places.length) {
       const trip = await load("trip");

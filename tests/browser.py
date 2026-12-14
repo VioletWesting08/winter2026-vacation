@@ -38,7 +38,16 @@ with sync_playwright() as pw:
             if not page.locator("ol").count():
                 expect(page.locator(".empty")).to_contain_text("Planning in progress")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            for img in page.locator(".thumbnail img").all():
+                img.scroll_into_view_if_needed()
             page.wait_for_function("Array.from(document.images).every(i => i.naturalWidth)")
+            page.evaluate("scrollTo(0,0)")
+        if page.locator(".thumbnail").count():
+            page.locator(".thumbnail").first.click()
+            expect(page.locator(".viewer img")).to_be_visible()
+            expect(page.locator(".viewer a")).to_have_count(2)
+            page.keyboard.press("Escape")
+            expect(page.locator(".viewer")).to_have_count(0)
         assert not errors, errors
 
         # Synthetic values are intercepted in memory, never saved to the itinerary.
@@ -63,6 +72,15 @@ with sync_playwright() as pw:
         expect(page.locator("main")).to_contain_text("No activities")
         page.go_back()
         expect(page.locator("article")).to_have_count(3)
+        split = [{"parallelGroup": "split", "startTime": "08:00", "endTime": "09:00",
+                  "participants": group, "title": group, "status": status}
+                 for group, status in [("A", "fixed"), ("B", "optional")]]
+        page.route("**/data/madrid.json", lambda route: route.fulfill(
+            json={"days": [{"id": "b", "activities": split}]}))
+        page.reload()
+        expect(page.locator("ol > li")).to_have_count(1)
+        expect(page.locator(".parallel article")).to_have_count(2)
+        expect(page.locator(".parallel .badge")).to_have_text(["Fixed", "Optional"])
         assert not errors, errors
         page.route("**/data/china.json", lambda route: route.fulfill(status=404), times=1)
         page.get_by_text("China", exact=True).click()
