@@ -1,6 +1,222 @@
 {
-  "startDate": null,
-  "endDate": null,
-  "notes": [],
-  "days": []
+  "startDate": "2026-12-15",
+  "endDate": "2026-12-17",
+  "notes": [
+    "4 travelers · All times are local to Madrid. Arrival is Tuesday, 15 December at 07:45. Departure is Thursday, 17 December at 06:05.",
+    "Petit Palace Plaza Mayor · Calle Mayor, 46, 28013 Madrid, Spain. Check-in from 14:00 and check-out by 12:00. Reception is open 24 hours and can store luggage before check-in."
+  ],
+  "days": [
+    {
+      "id": "day-1",
+      "date": "2026-12-15",
+      "title": "Arrival, Historic Madrid & Christmas Festivities",
+      "activities": [
+        {
+          "id": "arrival",
+          "startTime": "07:45",
+          "category": "flight",
+          "status": "confirmed",
+          "title": "Arrive in Madrid",
+          "locationName": "Adolfo Suárez Madrid–Barajas Airport (MAD)",
+          "description": "Clear immigration and collect luggage.",
+          "transportation": "Take a taxi to the hotel.",
+          "travelDuration": "Approximately 25–40 minutes, depending on traffic.",
+          "notes": "Take it easy after the flight. Only the 07:45 arrival and 19:00 dinner are fixed today. Adjust the other times as needed.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Madrid+Barajas+Airport"
+        },
+        {
+          "id": "luggage",
+          "startTime": "09:30",
+          "category": "accommodation",
+          "status": "tentative",
+          "title": "Drop luggage at the hotel",
+          "locationName": "Petit Palace Plaza Mayor",
+          "address": "Calle Mayor, 46, 28013 Madrid, Spain",
+          "description": "Leave luggage at the 24-hour reception before check-in at 14:00.",
+          "notes": "Timing depends on immigration and baggage collection.",
+          "websiteUrl": "https://www.petitpalace.com/en/hotels/petit-palace-plaza-mayor/location/",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Petit+Palace+Plaza+Mayor+Madrid"
+        },
+        {
+          "id": "brunch",
+          "startTime": "10:00",
+          "endTime": "11:00",
+          "category": "restaurant",
+          "status": "tentative",
+          "title": "Brunch at Taberna El Fontán",
+          "address": "Plaza de Canalejas, 6, 28014 Madrid",
+          "description": "This traditional Asturian tavern serves hearty Spanish brunch platters. Try the Mundial sharing brunch, Spanish omelette, chistorra sausage, Iberian ham or tomato toast.",
+          "transportation": "Walk from the hotel.",
+          "travelDuration": "Approximately 10 minutes.",
+          "notes": "Walk-in, no reservation. Opens at 08:30.",
+          "websiteUrl": "https://tabernaelfontan.com/",
+          "navigationUrls": [
+            {
+              "label": "English brunch menu",
+              "url": "https://tabernaelfontan.com/brunch"
+            }
+          ],
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Taberna+El+Fontan+Madrid"
+        },
+        {
+          "id": "puerta-del-sol",
+          "startTime": "11:00",
+          "endTime": "12:00",
+          "category": "sightseeing",
+          "status": "tentative",
+          "title": "Puerta del Sol",
+          "address": "Puerta del Sol, Madrid",
+          "description": "Find Kilometer Zero and the Bear and Strawberry Tree statue in the square, then explore the surrounding streets and architecture.",
+          "transportation": "Walk from El Fontán.",
+          "travelDuration": "Approximately 3 minutes.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Puerta+del+Sol+Madrid"
+        },
+        {
+          "id": "plaza-mayor-market",
+          "startTime": "12:00",
+          "endTime": "13:00",
+          "category": "christmas-market",
+          "status": "tentative",
+          "title": "Plaza Mayor Christmas Market",
+          "address": "Plaza Mayor, Madrid",
+          "description": "Explore the historic square and browse the artisan stalls for Christmas decorations and souvenirs.",
+          "transportation": "Walk from Puerta del Sol.",
+          "travelDuration": "Approximately 5–8 minutes.",
+          "notes": "Free entry. Tuesday hours are 10:00–21:00.",
+          "websiteUrl": "https://www.madridcitytourism.com/en/whats-on/plaza-mayor-christmas-market",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Plaza+Mayor+Madrid"
+        },
+        {
+          "id": "san-miguel",
+          "startTime": "13:00",
+          "endTime": "14:00",
+          "category": "restaurant / food market",
+          "status": "tentative",
+          "title": "Light lunch at Mercado de San Miguel",
+          "address": "Plaza de San Miguel, Madrid",
+          "description": "Try Iberian ham, seafood tapas, croquettes or small portions of paella at the historic indoor market. Save room for churros and a substantial dinner.",
+          "transportation": "Walk from Plaza Mayor. The market is right next to the hotel.",
+          "travelDuration": "Approximately 2–3 minutes.",
+          "notes": "Walk-in. Open Tuesday from 10:00 to midnight.",
+          "websiteUrl": "https://mercadodesanmiguel.es/en/",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mercado+de+San+Miguel+Madrid"
+        },
+        {
+          "id": "check-in",
+          "startTime": "14:00",
+          "endTime": "16:30",
+          "category": "accommodation / rest",
+          "status": "tentative",
+          "title": "Hotel check-in and rest",
+          "locationName": "Petit Palace Plaza Mayor",
+          "address": "Calle Mayor, 46, 28013 Madrid, Spain",
+          "description": "Check in, unpack, shower and rest after the international flight.",
+          "notes": "Keep this time free unless the group decides otherwise.",
+          "websiteUrl": "https://www.petitpalace.com/en/hotels/petit-palace-plaza-mayor/location/",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Petit+Palace+Plaza+Mayor+Madrid"
+        },
+        {
+          "id": "san-gines",
+          "startTime": "16:30",
+          "endTime": "17:00",
+          "category": "restaurant / snack",
+          "status": "tentative",
+          "title": "Churros at Chocolatería San Ginés",
+          "address": "Pasadizo de San Ginés, 5, 28013 Madrid",
+          "description": "Try churros con chocolate and porras at the original chocolatería, established in 1894. Share portions if needed.",
+          "transportation": "Walk from the hotel.",
+          "travelDuration": "Approximately 4–5 minutes.",
+          "notes": "Must-visit. Open 24 hours, walk-in only during Christmas. If the queue is exceptionally long, come back after dinner.",
+          "websiteUrl": "https://chocolateriasangines.com/",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chocolateria+San+Gines+Madrid"
+        },
+        {
+          "id": "gran-via",
+          "startTime": "17:15",
+          "endTime": "18:00",
+          "category": "shopping / sightseeing",
+          "status": "tentative",
+          "title": "Gran Vía shopping and sightseeing",
+          "locationName": "Gran Vía, around Callao",
+          "description": "Explore the flagship stores, theaters and historic architecture along Madrid’s main shopping avenue.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Plaza+del+Callao+Madrid"
+        },
+        {
+          "id": "christmas-lights",
+          "startTime": "18:00",
+          "endTime": "18:30",
+          "category": "seasonal sightseeing",
+          "status": "tentative",
+          "title": "Madrid Christmas lights",
+          "description": "Walk west along Gran Vía toward Plaza de España, stopping for photos of the illuminated streets.",
+          "notes": "On Tuesdays the lights are on from 18:00 until midnight.",
+          "websiteUrl": "https://diario.madrid.es/blog/2026/11/18/luces-navidad-madrid-2026/"
+        },
+        {
+          "id": "la-navidena",
+          "startTime": "18:30",
+          "endTime": "18:45",
+          "category": "christmas-market",
+          "status": "tentative",
+          "title": "La Navideña Christmas Market",
+          "address": "Plaza de España, Madrid",
+          "description": "Take a quick look at the festive stalls, illuminated decorations and outdoor ice rink. The market runs from 21 November 2026 to 7 January 2027.",
+          "notes": "Leave by 18:45 to reach dinner on time. Shorten this stop if needed.",
+          "websiteUrl": "https://www.madridcitytourism.com/en/whats-on/christmas-market-plaza-espana",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Plaza+de+Espana+Madrid"
+        },
+        {
+          "id": "walk-to-dinner",
+          "startTime": "18:45",
+          "category": "transportation",
+          "status": "tentative",
+          "title": "Walk to dinner",
+          "description": "Walk from Plaza de España to Restaurante El Senador. Aim to arrive a few minutes before the reservation.",
+          "address": "Plaza de la Marina Española, 2, 28013 Madrid",
+          "travelDuration": "Approximately 5–10 minutes on foot.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante+El+Senador+Madrid"
+        },
+        {
+          "id": "el-senador",
+          "startTime": "19:00",
+          "endTime": "20:30",
+          "category": "restaurant",
+          "status": "confirmed",
+          "title": "Dinner at Restaurante El Senador",
+          "description": "Booked for 4 on Tuesday, 15 December at 19:00. This reservation is fixed.",
+          "address": "Plaza de la Marina Española, 2, 28013 Madrid",
+          "notes": "This traditional Spanish roast house specializes in Segovian-style meats. Consider sharing roast suckling pig (cochinillo asado) and roast lamb (cordero asado). Restaurant phone: +34 91 541 22 21.",
+          "websiteUrl": "http://www.restaurantesenador.com/",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante+El+Senador+Madrid"
+        },
+        {
+          "id": "walk-back",
+          "startTime": "20:30",
+          "endTime": "21:00",
+          "category": "transportation / free time",
+          "status": "tentative",
+          "title": "Walk back to the hotel",
+          "description": "Enjoy the illuminated streets on the way back to Petit Palace Plaza Mayor. Stop at San Ginés if we skipped it earlier.",
+          "address": "Calle Mayor, 46, 28013 Madrid, Spain",
+          "travelDuration": "Approximately 10 minutes on foot directly to the hotel.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Petit+Palace+Plaza+Mayor+Madrid",
+          "navigationUrls": [
+            {
+              "label": "San Ginés on Google Maps",
+              "url": "https://www.google.com/maps/search/?api=1&query=Chocolateria+San+Gines+Madrid"
+            }
+          ]
+        },
+        {
+          "id": "rest",
+          "startTime": "21:00",
+          "category": "rest",
+          "status": "tentative",
+          "title": "Rest for the night",
+          "locationName": "Petit Palace Plaza Mayor",
+          "description": "Recover from the flight before tomorrow’s Royal Palace and Prado Museum visits."
+        }
+      ]
+    }
+  ]
 }
