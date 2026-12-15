@@ -386,7 +386,7 @@
           "category": "sightseeing",
           "status": "booked",
           "title": "Royal Palace of Madrid",
-          "description": "Fixed entry at 11:30. Take a self-guided tour of the palace only. Explore the royal apartments, Grand Staircase, Throne Room and other accessible rooms.",
+          "description": "Bring the DSLR. Personal photography without flash is allowed in designated areas. No tripods. Fixed entry at 11:30. Take a self-guided tour of the palace only. Explore the royal apartments, Grand Staircase, Throne Room and other accessible rooms.",
           "address": "Calle de Bailén, Madrid",
           "credentials": "For reduced admission, bring student ID and proof of eligibility.",
           "notes": "Four tickets purchased (two standard and two reduced). Everyone received the ticket PDF by email.",
@@ -401,26 +401,56 @@
             "license": "CC BY 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
             "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
-          }
+          },
+          "timeWindow": "05:30–07:00 EST"
+        },
+        {
+          "id": "palace-hotel-walk",
+          "startTime": "13:00",
+          "endTime": "13:10",
+          "category": "transportation",
+          "status": "planned",
+          "title": "Walk to the hotel",
+          "description": "Walk from the Royal Palace to Petit Palace Plaza Mayor for the optional camera drop-off.",
+          "address": "Calle Mayor, 46, 28013 Madrid, Spain",
+          "travelDuration": "Approximately 10 minutes on foot.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Petit+Palace+Plaza+Mayor+Madrid",
+          "timeWindow": "07:00–07:10 EST"
+        },
+        {
+          "id": "camera-drop-off",
+          "startTime": "13:10",
+          "endTime": "13:20",
+          "category": "accommodation",
+          "status": "optional",
+          "title": "Drop off the DSLR",
+          "locationName": "Petit Palace Plaza Mayor",
+          "address": "Calle Mayor, 46, 28013 Madrid, Spain",
+          "description": "Leave the camera at the hotel or take it with you to the Prado. The museum is about 22 minutes on foot from the hotel.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Petit+Palace+Plaza+Mayor+Madrid",
+          "timeWindow": "07:10–07:20 EST"
         },
         {
           "id": "palace-lunch",
-          "startTime": "13:00",
-          "endTime": "14:30",
+          "startTime": "13:20",
+          "endTime": "14:25",
           "category": "restaurant",
           "status": "tentative",
           "title": "Lunch",
-          "description": "Restaurant to be decided. Choose somewhere near the palace or on the way to the Prado. Leave enough time to reach the museum."
+          "description": "Restaurant to be decided. Choose somewhere near the palace or on the way to the Prado. Leave enough time to reach the museum.",
+          "notes": "Timing is tentative and may change depending on the restaurant selected.",
+          "timeWindow": "07:20–08:25 EST"
         },
         {
           "id": "prado-transfer",
-          "startTime": "14:30",
-          "endTime": "15:00",
+          "startTime": "14:25",
+          "endTime": "14:50",
           "category": "transportation",
           "status": "planned",
           "title": "Transfer to the Prado Museum",
           "description": "Take a taxi or walk, depending on the lunch location and weather. Allow time for free-admission verification at the ticket office and for security before 15:00.",
-          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Museo+del+Prado+Madrid"
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Museo+del+Prado+Madrid",
+          "timeWindow": "08:25–08:50 EST"
         },
         {
           "id": "prado",
@@ -429,7 +459,7 @@
           "category": "sightseeing",
           "status": "booked",
           "title": "Prado Museum",
-          "description": "Fixed entry at 15:00 for the permanent collection. Look for Las Meninas and The Surrender of Breda by Velázquez, The Garden of Earthly Delights by Bosch and The Third of May 1808 by Goya.",
+          "description": "You can carry the DSLR inside, but photography is prohibited in exhibition galleries. Fixed entry at 15:00 for the permanent collection. Look for Las Meninas and The Surrender of Breda by Velázquez, The Garden of Earthly Delights by Bosch and The Third of May 1808 by Goya.",
           "address": "Paseo del Prado, Madrid",
           "credentials": "Bring student ID, faculty ID or proof of active teaching employment, and valid proof of age as applicable. Free-admission ticket holders must visit the ticket office to verify eligibility. Regular admission charges may apply without proof.",
           "notes": "Four tickets purchased (one general, one under-18, one student and one teacher). Everyone received the ticket PDF by email.",
@@ -450,7 +480,8 @@
             "license": "CC BY-SA 2.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
             "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
-          }
+          },
+          "timeWindow": "09:00–11:00 EST"
         },
         {
           "id": "dinner-transfer",
