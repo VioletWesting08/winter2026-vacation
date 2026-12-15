@@ -72,6 +72,15 @@ with sync_playwright() as pw:
         expect(page.locator("main")).to_contain_text("No activities")
         page.go_back()
         expect(page.locator("article")).to_have_count(3)
+        tickets = [{"status": "booked", "credentials": "Bring proof"},
+                   {"status": "booked", "privateTicketUrl": "https://example.org/secure"},
+                   {"status": "planned", "privateTicketUrl": "https://example.org/unused"}]
+        page.route("**/data/madrid.json", lambda route: route.fulfill(
+            json={"days": [{"id": "b", "activities": tickets}]}), times=1)
+        page.reload()
+        expect(page.locator(".credentials")).to_contain_text("Bring proof")
+        expect(page.locator(".links a")).to_have_count(1)
+        expect(page.get_by_text("Private tickets")).to_have_attribute("href", "https://example.org/secure")
         split = [{"parallelGroup": "split", "startTime": "08:00", "endTime": "09:00",
                   "participants": group, "title": group, "status": status}
                  for group, status in [("A", "fixed"), ("B", "optional")]]

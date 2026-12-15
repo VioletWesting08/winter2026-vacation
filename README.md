@@ -28,7 +28,11 @@ All fields are optional. Use strings unless indicated. Omit unknown values.
 | `googleMapsUrl`, `websiteUrl`, `reservationUrl` | Public HTTP(S) links. Use public booking pages only. |
 | `navigationUrls` | Array of objects with `label` and `url` for local navigation providers |
 | `transportation`, `travelDuration`, `notes` | Directions, estimated travel time and logistical notes |
-| `status` | confirmed, booked, fixed, planned, optional, tentative or pending |
+| `status` | confirmed, booked, fixed, planned, flexible, optional, tentative or pending |
+| `credentials` | Text displayed in a highlighted ID reminder above the activity description |
+| `privateTicketUrl` | Optional HTTPS link for booked activities. Leave unset until a restricted-access file URL is provided. |
+
+Every URL in this repository is public. Only use a private ticket link if the file provider requires sign-in and checks traveler permissions. Never commit access tokens, anyone-with-the-link URLs, tickets, QR codes or personal information.
 
 ### Parallel activities and photos
 

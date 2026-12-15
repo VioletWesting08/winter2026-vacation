@@ -153,12 +153,17 @@ function renderActivity(parent, item, parallel = false) {
   if (clean(item.participants)) add(line, "strong", item.participants);
   const timing = [parallel ? "" : times,clean(item.timeWindow)].filter(Boolean).join(" · ");
   if (timing) add(line, "span", timing);
-  if (["confirmed","tentative","pending","fixed","optional","booked","planned"].includes(status)) {
+  if (["confirmed","tentative","pending","fixed","optional","booked","planned","flexible"].includes(status)) {
     if (status === "fixed") card.classList.add("commitment");
     add(line, "span", label(status), "badge " + status);
   }
   if (!line.childNodes.length) line.remove();
   if (clean(item.title)) add(card, "h3", item.title);
+  if (clean(item.credentials)) {
+    const reminder = add(card, "aside", "", "credentials");
+    add(reminder, "strong", "Bring ID");
+    add(reminder, "p", item.credentials);
+  }
   renderPhoto(card, item.image);
   for (const [field, prefix] of [
     ["description",""], ["locationName",""], ["address",""],
@@ -169,6 +174,8 @@ function renderActivity(parent, item, parallel = false) {
   const links = add(card, "div", "", "links");
   for (const link of [
     {label:"Google Maps",url:item.googleMapsUrl}, ...list(item.navigationUrls),
+    {label:"Private tickets", url:status === "booked" && /^https:\/\//i.test(clean(item.privateTicketUrl))
+      ? item.privateTicketUrl : null},
     {label:"Website",url:item.websiteUrl}, {label:"Reservation / tickets",url:item.reservationUrl}
   ]) {
     if (!clean(link?.label) || !/^https?:\/\//i.test(clean(link.url))) continue;

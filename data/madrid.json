@@ -319,6 +319,170 @@
           "description": "Recover from the flight before tomorrow’s Royal Palace and Prado Museum visits."
         }
       ]
+    },
+    {
+      "id": "day-2",
+      "date": "2026-12-16",
+      "title": "Royal Madrid & Spanish Art",
+      "activities": [
+        {
+          "id": "oriente-breakfast",
+          "startTime": "09:00",
+          "endTime": "10:00",
+          "category": "restaurant",
+          "status": "tentative",
+          "title": "Breakfast",
+          "description": "Café de Oriente is a possibility. The restaurant choice and reservation are still open.",
+          "address": "Plaza de Oriente, 2, Madrid",
+          "websiteUrl": "https://cafedeoriente.es/",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Cafe+de+Oriente+Madrid"
+        },
+        {
+          "id": "almudena",
+          "startTime": "10:00",
+          "endTime": "10:45",
+          "category": "sightseeing",
+          "status": "planned",
+          "title": "Almudena Cathedral",
+          "description": "Explore the architecture and colorful interior. Entry is free, with a suggested donation.",
+          "address": "Calle de Bailén, 10, Madrid",
+          "notes": "Respect religious services during the visit.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Almudena+Cathedral+Madrid",
+          "image": {
+            "src": "assets/images/madrid/almudena.webp",
+            "alt": "Twin bell towers above the columned entrance to Almudena Cathedral",
+            "caption": "Almudena Cathedral",
+            "author": "J.L. De Diego",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catedral_de_la_Almudena_(Madrid)_01.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Catedral_de_la_Almudena_(Madrid)_01.jpg#Licensing",
+            "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+          }
+        },
+        {
+          "id": "plaza-de-oriente",
+          "startTime": "10:45",
+          "endTime": "11:30",
+          "category": "sightseeing",
+          "status": "planned",
+          "title": "Plaza de Oriente and palace entrance",
+          "description": "Explore the square and admire the Royal Palace from outside. Leave time for security and ticket inspection before the 11:30 entry.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Royal+Palace+of+Madrid",
+          "image": {
+            "src": "assets/images/madrid/plaza-de-oriente.webp",
+            "alt": "Formal gardens and clipped hedges in front of the Royal Palace",
+            "caption": "Royal Palace from Plaza de Oriente",
+            "author": "Enric",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:225_Plaza_de_Oriente_(Madrid),_jardins_centrals,_al_fons_el_Palacio_Real.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+          }
+        },
+        {
+          "id": "royal-palace",
+          "startTime": "11:30",
+          "endTime": "13:00",
+          "category": "sightseeing",
+          "status": "booked",
+          "title": "Royal Palace of Madrid",
+          "description": "Fixed entry at 11:30. Take a self-guided tour of the palace only. Explore the royal apartments, Grand Staircase, Throne Room and other accessible rooms.",
+          "address": "Calle de Bailén, Madrid",
+          "credentials": "For reduced admission, bring student ID and proof of eligibility.",
+          "notes": "Four tickets purchased (two standard and two reduced). Everyone received the ticket PDF by email.",
+          "websiteUrl": "https://tickets.patrimonionacional.es/en/tickets/palacio-real-de-madrid",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Royal+Palace+of+Madrid",
+          "image": {
+            "src": "assets/images/madrid/royal-palace.webp",
+            "alt": "Carpeted palace staircase flanked by statues beneath a vaulted ceiling",
+            "caption": "Grand Staircase of the Royal Palace of Madrid",
+            "author": "© European Union, 2026 · European Commission – Dati Bendo",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_Staircase_of_the_Royal_Palace_of_Madrid.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+          }
+        },
+        {
+          "id": "palace-lunch",
+          "startTime": "13:00",
+          "endTime": "14:30",
+          "category": "restaurant",
+          "status": "tentative",
+          "title": "Lunch",
+          "description": "Restaurant to be decided. Choose somewhere near the palace or on the way to the Prado. Leave enough time to reach the museum."
+        },
+        {
+          "id": "prado-transfer",
+          "startTime": "14:30",
+          "endTime": "15:00",
+          "category": "transportation",
+          "status": "planned",
+          "title": "Transfer to the Prado Museum",
+          "description": "Take a taxi or walk, depending on the lunch location and weather. Allow time for free-admission verification at the ticket office and for security before 15:00.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Museo+del+Prado+Madrid"
+        },
+        {
+          "id": "prado",
+          "startTime": "15:00",
+          "endTime": "17:00",
+          "category": "sightseeing",
+          "status": "booked",
+          "title": "Prado Museum",
+          "description": "Fixed entry at 15:00 for the permanent collection. Look for Las Meninas and The Surrender of Breda by Velázquez, The Garden of Earthly Delights by Bosch and The Third of May 1808 by Goya.",
+          "address": "Paseo del Prado, Madrid",
+          "credentials": "Bring student ID, faculty ID or proof of active teaching employment, and valid proof of age as applicable. Free-admission ticket holders must visit the ticket office to verify eligibility. Regular admission charges may apply without proof.",
+          "notes": "Four tickets purchased (one general, one under-18, one student and one teacher). Everyone received the ticket PDF by email.",
+          "websiteUrl": "https://entradas.museodelprado.es/",
+          "navigationUrls": [
+            {
+              "label": "Museum map (PDF)",
+              "url": "https://content3.cdnprado.net/doclinks/pdf/visita/plano/m/plano_ing.pdf"
+            }
+          ],
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Museo+del+Prado+Madrid",
+          "image": {
+            "src": "assets/images/madrid/prado.webp",
+            "alt": "Statue of Velázquez in front of the columned entrance to the Prado Museum",
+            "caption": "Prado Museum",
+            "author": "Emilio J. Rodríguez Posada",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Museo_del_Prado_2016_(25185969599).jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+          }
+        },
+        {
+          "id": "dinner-transfer",
+          "startTime": "17:00",
+          "endTime": "17:30",
+          "category": "free-time",
+          "status": "flexible",
+          "title": "Free time and transfer to dinner",
+          "description": "Take a break and make your way to dinner."
+        },
+        {
+          "id": "early-dinner",
+          "startTime": "17:30",
+          "endTime": "19:00",
+          "category": "restaurant",
+          "status": "tentative",
+          "title": "Early dinner",
+          "description": "Restaurant to be decided. Look near the Prado or on the way back to the hotel. Check that the kitchen serves food at 17:30."
+        },
+        {
+          "id": "hotel-pack",
+          "startTime": "19:00",
+          "endTime": "20:00",
+          "category": "accommodation",
+          "status": "planned",
+          "title": "Return to the hotel and pack",
+          "description": "Pack for the 06:05 flight from Madrid Airport tomorrow morning. Arrange early-morning transportation to the airport and aim to be asleep by 20:00.",
+          "locationName": "Petit Palace Plaza Mayor",
+          "address": "Calle Mayor, 46, 28013 Madrid, Spain",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Petit+Palace+Plaza+Mayor+Madrid"
+        }
+      ]
     }
   ]
 }

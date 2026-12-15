@@ -94,3 +94,12 @@ input {width:100%;padding:12px;font:inherit}
  .choices .activity {padding:12px}
  .parallel > h3 {font-size:14px}
 }
+
+.credentials {
+  padding:12px 14px;
+  color:#633907;
+  background:#fff4db;
+  border-left:4px solid #bb681e;
+  border-radius:8px;
+}
+.credentials strong {display:block;margin-bottom:3px}

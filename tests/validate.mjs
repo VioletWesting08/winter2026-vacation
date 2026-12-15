@@ -46,7 +46,13 @@ for (const place of destinations) {
     let start = "";
     for (const item of day.activities) {
       if (item.id != null) checkId(item.id,activities);
-      if (item.status) assert(["pending","confirmed","tentative","planned","fixed","optional","booked"].includes(item.status));
+      if (item.status) assert(["pending","confirmed","tentative","planned","fixed","optional","booked","flexible"].includes(item.status));
+      if (item.credentials) assert(item.credentials.trim());
+      if (item.privateTicketUrl) {
+        assert.equal(item.status, "booked");
+        checkUrl(item.privateTicketUrl);
+        assert.equal(new URL(item.privateTicketUrl).protocol, "https:");
+      }
       if (item.parallelGroup) {
         assert.match(item.parallelGroup,/^[a-z0-9_-]+$/);
         assert(item.participants.trim() && item.startTime && item.endTime);
