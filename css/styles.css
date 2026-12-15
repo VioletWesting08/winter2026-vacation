@@ -103,3 +103,14 @@ input {width:100%;padding:12px;font:inherit}
   border-radius:8px;
 }
 .credentials strong {display:block;margin-bottom:3px}
+
+.alternatives {display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.alternatives section {border-top:1px solid var(--line);padding-top:16px}
+.alternatives h4 {margin:0;font-size:18px}
+.alternatives strong {color:var(--green);font-size:14px}
+.alternatives p {margin-top:8px}
+.gallery {display:flex;gap:8px}
+.gallery:not(:empty) {margin-top:10px}
+.gallery .thumbnail {margin:0;width:min(46%,140px)}
+.alternatives .links {margin-top:6px;gap:6px}
+.alternatives .links a {padding:10px 8px;gap:5px}

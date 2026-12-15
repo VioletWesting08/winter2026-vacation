@@ -62,8 +62,22 @@ for (const place of destinations) {
         slot.count++;
         slots.set(item.parallelGroup,slot);
       }
-      if (item.image) {
-        const photo = item.image;
+      const photos = item.image ? [item.image] : [];
+      if (item.alternatives) {
+        assert(Array.isArray(item.alternatives));
+        for (const option of item.alternatives) {
+          assert(option.title.trim());
+          for (const key of ["googleMapsUrl","websiteUrl","menuUrl","reservationUrl"]) {
+            if (option[key]) checkUrl(option[key]);
+          }
+          if (option.reservationPhone) assert.match(option.reservationPhone,/^\+[0-9 ]+$/);
+          if (option.images) {
+            assert(Array.isArray(option.images));
+            photos.push(...option.images);
+          }
+        }
+      }
+      for (const photo of photos) {
         assert.match(photo.src,/^assets\/images\/[a-z0-9_/-]+\.(webp|jpe?g|png)$/i);
         assert(readFileSync(new URL("../" + photo.src,import.meta.url)).length);
         for (const field of ["alt","caption","author","license"]) assert(photo[field].trim());

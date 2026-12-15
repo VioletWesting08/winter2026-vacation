@@ -171,12 +171,34 @@ function renderActivity(parent, item, parallel = false) {
   ]) {
     if (clean(item[field])) add(card, "p", prefix + item[field]);
   }
+  renderLinks(card, item);
+  const alternatives = list(item.alternatives).filter(option => clean(option?.title));
+  if (alternatives.length) {
+    const grid = add(card, "div", "", "alternatives");
+    for (const option of alternatives) {
+      const section = add(grid, "section");
+      add(section, "h4", option.title);
+      if (clean(option.timeWindow)) add(section, "strong", option.timeWindow);
+      const gallery = add(section, "div", "", "gallery");
+      for (const photo of list(option.images)) renderPhoto(gallery, photo);
+      for (const text of [option.description, option.address, option.hours]) {
+        if (clean(text)) add(section, "p", text);
+      }
+      renderLinks(section, option);
+    }
+  }
+  if (card.children.length) parent.append(row);
+}
+
+function renderLinks(card, item) {
   const links = add(card, "div", "", "links");
   for (const link of [
     {label:"Google Maps",url:item.googleMapsUrl}, ...list(item.navigationUrls),
-    {label:"Private tickets", url:status === "booked" && /^https:\/\//i.test(clean(item.privateTicketUrl))
+    {label:"Private tickets", url:item.status === "booked" && /^https:\/\//i.test(clean(item.privateTicketUrl))
       ? item.privateTicketUrl : null},
-    {label:"Website",url:item.websiteUrl}, {label:"Reservation / tickets",url:item.reservationUrl}
+    {label:"Menu",url:item.menuUrl},
+    {label:item.menuUrl ? "Reservations" : "Reservation / tickets",url:item.reservationUrl},
+    {label:"Website",url:item.websiteUrl}
   ]) {
     if (!clean(link?.label) || !/^https?:\/\//i.test(clean(link.url))) continue;
     let url;
@@ -188,8 +210,11 @@ function renderActivity(parent, item, parallel = false) {
     a.target = "_blank";
     a.append(icon("external",15));
   }
+  const phone = clean(item.reservationPhone);
+  if (/^\+[0-9 ]+$/.test(phone)) {
+    add(links, "a", "Call " + phone).href = "tel:" + phone.replaceAll(" ", "");
+  }
   if (!links.children.length) links.remove();
-  if (card.children.length) parent.append(row);
 }
 
 function renderHeading(place, data) {

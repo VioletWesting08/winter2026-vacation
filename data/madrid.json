@@ -463,12 +463,153 @@
         },
         {
           "id": "early-dinner",
-          "startTime": "17:30",
-          "endTime": "19:00",
           "category": "restaurant",
           "status": "tentative",
-          "title": "Early dinner",
-          "description": "Restaurant to be decided. Look near the Prado or on the way back to the hotel. Check that the kitchen serves food at 17:30."
+          "timeWindow": "Flexible",
+          "title": "Dinner options",
+          "description": "Choose one of four restaurants. None is booked.",
+          "notes": "La Barraca and Ribeira do Miño would require changing the 19:00 packing plan and 20:00 bedtime.",
+          "alternatives": [
+            {
+              "title": "Arrocería Marina Ventura",
+              "timeWindow": "17:30 · Early dinner",
+              "description": "Seafood paella, black rice and peeled seafood rice.",
+              "address": "Calle de Ventura de la Vega, 13",
+              "hours": "Kitchen open continuously 13:00–23:30",
+              "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Arrocer%C3%ADa+Marina+Ventura%2C+Calle+de+Ventura+de+la+Vega%2C+13%2C+Madrid",
+              "menuUrl": "https://marinaventura.com/la-carta",
+              "reservationUrl": "https://marinaventura.com/reservas",
+              "websiteUrl": "https://marinaventura.com/",
+              "images": [
+                {
+                  "src": "assets/images/madrid/black-rice.webp",
+                  "alt": "Black rice in a shallow pan with lemon wedges",
+                  "illustrative": true,
+                  "caption": "Black rice · Illustrative",
+                  "author": "Francesc Fort",
+                  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canela_-_negre.jpg",
+                  "license": "CC BY-SA 4.0",
+                  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+                },
+                {
+                  "src": "assets/images/madrid/seafood-rice.webp",
+                  "alt": "Seafood rice with prawns and lemon in a small pan",
+                  "illustrative": true,
+                  "caption": "Seafood rice · Illustrative",
+                  "author": "Liquid Diamond",
+                  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marisco-del-senyoret-aguaquemada.jpg",
+                  "license": "CC BY 4.0",
+                  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+                  "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+                }
+              ]
+            },
+            {
+              "title": "La Barraca",
+              "timeWindow": "19:30 · Dinner",
+              "description": "A Valencian rice specialist since 1935, serving traditional Valencian paella and seafood paella.",
+              "address": "Calle de la Reina, 29",
+              "hours": "Dinner 19:30–23:15",
+              "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=La+Barraca%2C+Calle+de+la+Reina%2C+29%2C+Madrid",
+              "menuUrl": "https://www.labarraca.es/la-carta/",
+              "reservationUrl": "https://www.labarraca.es/reservas/",
+              "images": [
+                {
+                  "src": "assets/images/madrid/valencian-paella.webp",
+                  "alt": "Golden Valencian paella with green beans in a round pan",
+                  "illustrative": true,
+                  "caption": "Valencian paella · Illustrative",
+                  "author": "Jan Harenburg",
+                  "sourceUrl": "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg",
+                  "license": "CC BY-SA 4.0",
+                  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+                },
+                {
+                  "src": "assets/images/madrid/paella-prawns.webp",
+                  "alt": "Prawns arranged around lemon wedges on seafood paella",
+                  "illustrative": true,
+                  "caption": "Seafood paella · Illustrative",
+                  "author": "Manuel Martín Vicente",
+                  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paella_de_marisco_01.jpg",
+                  "license": "CC BY 2.0",
+                  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+                  "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+                }
+              ]
+            },
+            {
+              "title": "St. James Pontejos",
+              "timeWindow": "Near the hotel",
+              "description": "Seafood paella and lobster rice. About five minutes on foot from the hotel.",
+              "address": "Calle del Marqués Viudo de Pontejos, 15",
+              "hours": "Kitchen open continuously 13:00–23:00",
+              "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=St.+James+Pontejos%2C+Calle+del+Marqu%C3%A9s+Viudo+de+Pontejos%2C+15%2C+Madrid",
+              "menuUrl": "https://restaurantestjames.com/carta/carta-pontejos/",
+              "reservationUrl": "https://restaurantestjames.com/reservas/reservas-pontejos/",
+              "images": [
+                {
+                  "src": "assets/images/madrid/lobster-rice.webp",
+                  "alt": "Lobster claws over saffron-colored rice in a wide pan",
+                  "illustrative": true,
+                  "caption": "Lobster rice · Illustrative",
+                  "author": "Amasuela – Luis Lafuente Agudín",
+                  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arroz_con_bogavante_en_paellera.jpg",
+                  "license": "CC BY-SA 4.0",
+                  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+                },
+                {
+                  "src": "assets/images/madrid/paella-mussels.webp",
+                  "alt": "Mussels and prawns on a large pan of seafood paella",
+                  "illustrative": true,
+                  "caption": "Seafood paella in Valencia · Illustrative",
+                  "author": "david.nikonvscanon (Flickr)",
+                  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paella_de_Marisco_Valencia.jpg",
+                  "license": "CC BY 2.0",
+                  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+                  "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+                }
+              ]
+            },
+            {
+              "title": "Ribeira do Miño",
+              "timeWindow": "Seafood platter instead of paella",
+              "description": "Traditional Galician seafood platters, octopus, crab and shellfish. Book by phone.",
+              "address": "Calle de Santa Brígida, 1",
+              "hours": "Dinner 20:00–23:30",
+              "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ribeira+do+Mi%C3%B1o%2C+Calle+de+Santa+Br%C3%ADgida%2C+1%2C+Madrid",
+              "menuUrl": "https://www.marisqueriaribeiradomino.com/en/menu",
+              "reservationUrl": "https://www.marisqueriaribeiradomino.com/en/bookings",
+              "websiteUrl": "https://www.marisqueriaribeiradomino.com/en",
+              "reservationPhone": "+34 915 21 98 54",
+              "images": [
+                {
+                  "src": "assets/images/madrid/seafood-platter.webp",
+                  "alt": "Chilled seafood platter with crab and lemon wedges",
+                  "illustrative": true,
+                  "caption": "Seafood platter · Illustrative",
+                  "author": "Jon Sullivan",
+                  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crab_claws_lemons_salads_seafood_platters.jpg",
+                  "license": "Public domain",
+                  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Crab_claws_lemons_salads_seafood_platters.jpg#Licensing",
+                  "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+                },
+                {
+                  "src": "assets/images/madrid/octopus.webp",
+                  "alt": "Sliced octopus dusted with paprika on a wooden plate",
+                  "illustrative": true,
+                  "caption": "Galician-style octopus · Illustrative",
+                  "author": "Tamorlan",
+                  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raci%C3%B3nPulpo.jpg",
+                  "license": "CC BY-SA 3.0",
+                  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+                  "changes": "Optimized for the web as WebP. Thumbnail cropped for display."
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "hotel-pack",
