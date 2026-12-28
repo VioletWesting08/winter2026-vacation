@@ -41,6 +41,14 @@ with sync_playwright() as pw:
             for img in page.locator(".thumbnail img").all():
                 img.scroll_into_view_if_needed()
             page.wait_for_function("Array.from(document.images).every(i => i.naturalWidth)")
+            if place == "Barcelona":
+                expect(page.locator(".previews img")).to_have_count(3)
+                expect(page.locator(".daylist a")).to_have_text(["Arrival", "Day 1", "Day 2", "Return"])
+                expect(page.locator(".reference span").first).to_have_text("13:30 (previous day) → 00:15")
+                page.get_by_role("link", name="Return", exact=True).click()
+                expect(page.locator(".reference span").last).to_have_text("20:15 → 04:40 (next day)")
+                expect(page.locator(".confirmed")).to_have_count(2)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.evaluate("scrollTo(0,0)")
         if page.locator(".thumbnail").count():
             page.locator(".thumbnail").first.click()

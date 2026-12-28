@@ -18,6 +18,14 @@ function checkUrl(value) {
   assert(["http:","https:"].includes(url.protocol) && !url.username && !url.password);
 }
 
+function checkPhoto(photo) {
+  assert.match(photo.src,/^assets\/images\/[a-z0-9_/-]+\.(webp|jpe?g|png)$/i);
+  assert(readFileSync(new URL("../" + photo.src,import.meta.url)).length);
+  for (const field of ["alt","caption","author","license"]) assert(photo[field].trim());
+  checkUrl(photo.sourceUrl);
+  checkUrl(photo.licenseUrl);
+}
+
 const {destinations} = load("trip");
 assert(destinations.length);
 const ids = new Set();
@@ -26,6 +34,8 @@ for (const place of destinations) {
   assert(place.name.trim());
   if (place.timezone) new Intl.DateTimeFormat("en",{timeZone:place.timezone});
   const data = load(place.id);
+  (data.previews ?? []).forEach(checkPhoto);
+  for (const zone of data.referenceZones ?? []) assert(Number.isFinite(data.utcOffsets[zone]));
   checkDate(data.startDate);
   checkDate(data.endDate);
   if (data.startDate && data.endDate) assert(data.startDate <= data.endDate);
@@ -77,12 +87,10 @@ for (const place of destinations) {
           }
         }
       }
-      for (const photo of photos) {
-        assert.match(photo.src,/^assets\/images\/[a-z0-9_/-]+\.(webp|jpe?g|png)$/i);
-        assert(readFileSync(new URL("../" + photo.src,import.meta.url)).length);
-        for (const field of ["alt","caption","author","license"]) assert(photo[field].trim());
-        checkUrl(photo.sourceUrl);
-        checkUrl(photo.licenseUrl);
+      photos.forEach(checkPhoto);
+      if (item.startZone || item.endZone) {
+        assert(item.startTime && Number.isFinite(data.utcOffsets[item.startZone]));
+        if (item.endTime) assert(Number.isFinite(data.utcOffsets[item.endZone || item.startZone]));
       }
       for (const t of [item.startTime,item.endTime]) {
         if (t) assert.match(t,/^([01]\d|2[0-3]):[0-5]\d$/);

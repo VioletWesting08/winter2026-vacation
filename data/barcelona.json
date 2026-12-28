@@ -1,6 +1,195 @@
 {
-  "startDate": null,
-  "endDate": null,
-  "notes": [],
-  "days": []
+  "startDate": "2027-01-07",
+  "endDate": "2027-01-10",
+  "utcOffsets": {
+    "CET": 60,
+    "CST": 480,
+    "GMT": 0,
+    "EST": -300
+  },
+  "referenceZones": [
+    "EST",
+    "CST"
+  ],
+  "timeNote": "Flights use airport-local times. Barcelona is 6 hours ahead of EST and 7 hours behind China Standard Time (CST, UTC+8).",
+  "notes": [
+    "Hotel to be decided · 7–10 January 2027 · 3 nights for 4 travelers.",
+    "Verify the checked baggage allowance before departure."
+  ],
+  "previews": [
+    {
+      "src": "assets/images/barcelona/sagrada-familia.webp",
+      "caption": "Sagrada Família",
+      "alt": "The spires of the Sagrada Família rising above trees across a pond",
+      "author": "Canaan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SF_maig_2026.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized and converted to WebP. Thumbnail cropped for display."
+    },
+    {
+      "src": "assets/images/barcelona/casa-batllo.webp",
+      "caption": "Casa Batlló",
+      "alt": "Casa Batlló’s colorful façade with curved balconies and a tiled roof",
+      "author": "ChristianSchd",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_Batllo_Overview_Barcelona_Spain_cut.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Resized and converted to WebP. Thumbnail cropped for display."
+    },
+    {
+      "src": "assets/images/barcelona/gothic-quarter.webp",
+      "caption": "Gothic Quarter",
+      "alt": "Ornate stone bridge over the narrow Carrer del Bisbe in the Gothic Quarter",
+      "author": "Enfo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:01_Carrer_del_Bisbe,_arc_neog%C3%B2tic_11set2012.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Resized and converted to WebP. Thumbnail cropped for display."
+    }
+  ],
+  "days": [
+    {
+      "id": "arrival",
+      "label": "Arrival",
+      "date": "2027-01-07",
+      "title": "China to Barcelona",
+      "activities": [
+        {
+          "id": "ca965",
+          "category": "flight",
+          "status": "confirmed",
+          "title": "CA965 · Beijing (PEK) → Frankfurt (FRA)",
+          "startTime": "02:30",
+          "startZone": "CST",
+          "endTime": "06:15",
+          "endZone": "CET",
+          "description": "Frankfurt layover · 3 hours 40 minutes."
+        },
+        {
+          "id": "ca6017",
+          "category": "flight",
+          "status": "confirmed",
+          "title": "CA6017 · Frankfurt (FRA) → Madrid (MAD)",
+          "startTime": "09:55",
+          "startZone": "CET",
+          "endTime": "12:35",
+          "endZone": "CET",
+          "description": "Operated by Lufthansa. Arrive at Madrid Terminal 2."
+        },
+        {
+          "id": "atocha",
+          "category": "transportation",
+          "status": "tentative",
+          "timeWindow": "Afternoon",
+          "title": "Transfer to Madrid Atocha",
+          "description": "Travel from Madrid Airport Terminal 2 to the station. Transfer details to be decided."
+        },
+        {
+          "id": "sants",
+          "category": "train",
+          "status": "tentative",
+          "timeWindow": "Afternoon",
+          "title": "Madrid Atocha → Barcelona Sants",
+          "description": "High-speed train. Departure time to be decided. Tickets have not been booked."
+        },
+        {
+          "id": "hotel",
+          "category": "accommodation",
+          "status": "tentative",
+          "timeWindow": "Evening",
+          "title": "Hotel check-in",
+          "description": "Barcelona hotel to be decided. Three nights for four travelers."
+        },
+        {
+          "id": "arrival-dinner",
+          "category": "restaurant",
+          "status": "tentative",
+          "timeWindow": "Evening",
+          "title": "Dinner",
+          "description": "Restaurant to be decided."
+        }
+      ]
+    },
+    {
+      "id": "day-1",
+      "label": "Day 1",
+      "date": "2027-01-08",
+      "title": "Barcelona Day 1",
+      "activities": [
+        {
+          "id": "sightseeing-1",
+          "category": "sightseeing",
+          "status": "tentative",
+          "timeWindow": "Full day",
+          "title": "Sightseeing",
+          "description": "Activities and restaurants to be decided."
+        }
+      ]
+    },
+    {
+      "id": "day-2",
+      "label": "Day 2",
+      "date": "2027-01-09",
+      "title": "Barcelona Day 2",
+      "activities": [
+        {
+          "id": "sightseeing-2",
+          "category": "sightseeing",
+          "status": "tentative",
+          "timeWindow": "Full day",
+          "title": "Sightseeing",
+          "description": "Activities and restaurants to be decided."
+        },
+        {
+          "id": "pack",
+          "category": "accommodation",
+          "timeWindow": "Evening",
+          "status": "planned",
+          "title": "Pack luggage",
+          "description": "Prepare for the early departure tomorrow. Verify the checked baggage allowance."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "date": "2027-01-10",
+      "title": "Return to the United States",
+      "activities": [
+        {
+          "id": "airport",
+          "category": "transportation",
+          "status": "tentative",
+          "title": "Leave the hotel for Barcelona Airport",
+          "startTime": "03:00",
+          "startZone": "CET",
+          "approximate": true,
+          "description": "Head to Terminal 1 for the flight to London."
+        },
+        {
+          "id": "ba497",
+          "category": "flight",
+          "status": "confirmed",
+          "title": "BA497 · Barcelona (BCN) → London Heathrow (LHR)",
+          "startTime": "06:35",
+          "startZone": "CET",
+          "endTime": "08:15",
+          "endZone": "GMT",
+          "description": "Depart from Barcelona Terminal 1. Heathrow layover · 4 hours."
+        },
+        {
+          "id": "ba217",
+          "category": "flight",
+          "status": "confirmed",
+          "title": "BA217 · London Heathrow (LHR) → Washington Dulles (IAD)",
+          "startTime": "12:15",
+          "startZone": "GMT",
+          "endTime": "15:40",
+          "endZone": "EST",
+          "description": "Arrive at Washington Dulles at 15:40 local time."
+        }
+      ]
+    }
+  ]
 }

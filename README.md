@@ -42,6 +42,12 @@ An optional `image` object contains `src` (a local WebP, JPEG or PNG under asset
 
 The Madrid photos come from Wikimedia Commons. Each optimized copy retains its corresponding Creative Commons license. See [the Madrid data](data/madrid.json) for individual author, source, modifications and license links.
 
+### Travel days and time zones
+
+Use a day’s optional `label` to distinguish arrival and return from sightseeing days. Destination `previews` use the same photo objects as activity images and appear outside the timeline.
+
+For timed activities in Barcelona, set `startZone` and, for a flight, `endZone` alongside the airport-local times. The destination’s `utcOffsets` are minutes east of UTC for these January dates. The renderer uses them for `referenceZones` and marks date changes. Recheck offsets when changing trip dates. Use `approximate: true` for an estimated time and `timeWindow` for an untimed plan.
+
 ### Extending the site
 
 Add a destination to trip.json and create its data file with the same structure. Optional destination artwork goes in `assets/images/<id>.svg` and flags in `assets/icons/<flag>.svg`. Keep logistics in destination notes. The heading, schedule and activity renderers in js/app.js are independent functions. Photos use local assets and display credits when enlarged. Map and calendar embeds are intentionally absent and require explicit approval.

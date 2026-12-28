@@ -114,3 +114,16 @@ input {width:100%;padding:12px;font:inherit}
 .gallery .thumbnail {margin:0;width:min(46%,140px)}
 .alternatives .links {margin-top:6px;gap:6px}
 .alternatives .links a {padding:10px 8px;gap:5px}
+
+.time-note,.reference {font-size:14px;color:var(--muted)}
+.reference {display:flex;gap:10px;font-variant-numeric:tabular-nums}
+.reference + .reference {margin-top:2px}
+.reference strong {min-width:32px;color:var(--green)}
+.previews {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,18px);margin-top:14px}
+.previews figure {margin:0;font-weight:600;font-size:clamp(13px,2vw,16px)}
+.previews .thumbnail {float:none;margin:0 0 6px;width:100%;aspect-ratio:1}
+.time-note + ol {margin-top:16px}
+@media(max-width:380px){
+ .daylist:has(a:nth-child(4)) {gap:5px}
+ .daylist:has(a:nth-child(4)) a {padding-inline:8px}
+}

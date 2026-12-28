@@ -117,14 +117,36 @@ function renderPhoto(card, photo) {
   if (photo.illustrative) add(button, "span", "Illustrative");
 }
 
-function renderTimeline(timeline, activities) {
+// Offsets in minutes apply to this trip's dates, independently of the viewer's clock.
+function renderReferences(card, item, data) {
+  const offsets = data.utcOffsets || {};
+  function convert(value, from, to) {
+    if (!time(value) || !Number.isFinite(offsets[from]) || !Number.isFinite(offsets[to])) return "";
+    const [hours, minutes] = value.split(":").map(Number);
+    const total = hours * 60 + minutes + offsets[to] - offsets[from];
+    const clock = new Date(total * 60000).toISOString().slice(11,16);
+    if (total < 0) return clock + " (previous day)";
+    if (total >= 1440) return clock + " (next day)";
+    return clock;
+  }
+  for (const zone of list(data.referenceZones)) {
+    const start = convert(item.startTime, item.startZone, zone);
+    if (!start) continue;
+    const end = convert(item.endTime, item.endZone || item.startZone, zone);
+    const row = add(card, "div", "", "reference");
+    add(row, "strong", zone);
+    add(row, "span", (item.approximate ? "Around " : "") + [start,end].filter(Boolean).join(" → "));
+  }
+}
+
+function renderTimeline(timeline, activities, data) {
   const groups = new Map();
   for (const item of list(activities)) {
     if (!item) continue;
     const start = time(item.startTime);
     const end = time(item.endTime);
     if (!validId(item.parallelGroup) || !start || !end) {
-      renderActivity(timeline, item);
+      renderActivity(timeline, item, data);
       continue;
     }
     const key = [item.parallelGroup,start,end].join("/");
@@ -133,18 +155,21 @@ function renderTimeline(timeline, activities) {
       add(row, "h3", start + " – " + end + " · At the same time");
       groups.set(key, add(row, "div", "", "choices"));
     }
-    renderActivity(groups.get(key), item, true);
+    renderActivity(groups.get(key), item, data, true);
   }
 }
 
-function renderActivity(parent, item, parallel = false) {
+function renderActivity(parent, item, data, parallel = false) {
   if (!item) return;
   const row = document.createElement(parallel ? "div" : "li");
   const card = add(row, "article", "", "panel activity");
   const line = add(card, "div", "", "statusline");
   const start = time(item.startTime);
   const end = time(item.endTime);
-  const times = start ? [start,end].filter(Boolean).join(" – ") : end && "Until " + end;
+  const departure = start && [start, clean(item.startZone)].filter(Boolean).join(" ");
+  const arrival = end && [end, clean(item.endZone)].filter(Boolean).join(" ");
+  const times = start ? (item.approximate ? "Around " : "") +
+    [departure,arrival].filter(Boolean).join(item.endZone ? " → " : " – ") : end && "Until " + arrival;
   const category = clean(item.category);
   const status = clean(item.status);
   if (category && !parallel) {
@@ -159,6 +184,7 @@ function renderActivity(parent, item, parallel = false) {
   }
   if (!line.childNodes.length) line.remove();
   if (clean(item.title)) add(card, "h3", item.title);
+  if (item.startZone) renderReferences(card, item, data);
   if (clean(item.credentials)) {
     const reminder = add(card, "aside", "", "credentials");
     add(reminder, "strong", "Bring ID");
@@ -255,7 +281,7 @@ function renderSchedule(place, data, dayId) {
     picker.setAttribute("role","navigation");
     picker.setAttribute("aria-label","Itinerary days");
     for (const [i,day] of days.entries()) {
-      const a = add(picker,"a","Day " + (i+1));
+      const a = add(picker,"a",clean(day.label) || "Day " + (i+1));
       a.href = route(place,day);
       if (day === active) {
         a.setAttribute("aria-current","page");
@@ -264,9 +290,21 @@ function renderSchedule(place, data, dayId) {
     }
     const heading = [date(active.date),clean(active.title)].filter(Boolean).join(" · ");
     if (heading) add(main,"h2",heading);
+    if (clean(data.timeNote)) add(main,"p",data.timeNote,"time-note");
     const timeline = add(main,"ol");
-    renderTimeline(timeline, active.activities);
+    renderTimeline(timeline, active.activities, data);
     if (!timeline.children.length) add(main,"p","No activities planned yet.","panel");
+  }
+  const previews = list(data.previews).filter(photo => clean(photo?.caption));
+  if (previews.length) {
+    add(main,"h2","Destination previews");
+    add(main,"p","These places are shown for inspiration. Visits are still undecided.","time-note");
+    const grid = add(main,"div","","previews");
+    for (const photo of previews) {
+      const figure = add(grid,"figure");
+      renderPhoto(figure,photo);
+      add(figure,"figcaption",photo.caption);
+    }
   }
   const notes = list(data.notes).map(clean).filter(Boolean);
   if (notes.length) {
