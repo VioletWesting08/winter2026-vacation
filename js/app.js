@@ -298,7 +298,7 @@ function renderSchedule(place, data, dayId) {
   const previews = list(data.previews).filter(photo => clean(photo?.caption));
   if (previews.length) {
     add(main,"h2","Destination previews");
-    add(main,"p","These places are shown for inspiration. Visits are still undecided.","time-note");
+    add(main,"p","Tap a photo to enlarge it and see the credits.","time-note");
     const grid = add(main,"div","","previews");
     for (const photo of previews) {
       const figure = add(grid,"figure");

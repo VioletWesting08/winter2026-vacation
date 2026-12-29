@@ -115,15 +115,73 @@
       "id": "day-1",
       "label": "Day 1",
       "date": "2027-01-08",
-      "title": "Barcelona Day 1",
+      "title": "Friday · Barcelona Day 1",
       "activities": [
         {
-          "id": "sightseeing-1",
+          "id": "sagrada-entrance",
+          "category": "sightseeing",
+          "status": "planned",
+          "startTime": "09:30",
+          "startZone": "CET",
+          "title": "Arrive at Sagrada Família",
+          "description": "Use the general visitor entrance on Carrer de la Marina, on the Nativity façade side. Security screening is required even with skip-the-line tickets.",
+          "address": "Carrer de Mallorca, 401, Barcelona",
+          "notes": "Dress appropriately for a church. Download the tickets and official Sagrada Família audio guide before leaving, and bring headphones.",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sagrada+Familia+Nativity+Facade+Carrer+de+la+Marina+Barcelona",
+          "image": {
+            "src": "assets/images/barcelona/sagrada-familia.webp",
+            "caption": "Sagrada Família",
+            "alt": "The spires of the Sagrada Família rising above trees across a pond",
+            "author": "Canaan",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:SF_maig_2026.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "changes": "Resized and converted to WebP. Thumbnail cropped for display."
+          }
+        },
+        {
+          "id": "sagrada-familia",
+          "category": "sightseeing",
+          "status": "booked",
+          "startTime": "09:45",
+          "endTime": "11:15",
+          "startZone": "CET",
+          "endZone": "CET",
+          "title": "Sagrada Família · Reserved entry",
+          "credentials": "Bring passports or valid identification for everyone, plus university student ID for the discounted ticket.",
+          "description": "Four tickets confirmed through Fever, including the official audio guide and museum admission. Entry is at 09:45. Expect to finish around 11:15.",
+          "address": "Carrer de Mallorca, 401, Barcelona",
+          "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sagrada+Familia+Nativity+Facade+Carrer+de+la+Marina+Barcelona",
+          "websiteUrl": "https://sagradafamilia.org/en/",
+          "reservationUrl": "https://feverup.com/m/107889/en",
+          "image": {
+            "src": "assets/images/barcelona/sagrada-interior.webp",
+            "caption": "Inside Sagrada Família",
+            "alt": "Colorful light from stained glass falls across the basilica’s columns and floor.",
+            "author": "Canaan",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_SF_2017.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "changes": "Resized and converted to WebP. Thumbnail cropped for display."
+          }
+        },
+        {
+          "id": "park-guell",
           "category": "sightseeing",
           "status": "tentative",
-          "timeWindow": "Full day",
-          "title": "Sightseeing",
-          "description": "Activities and restaurants to be decided."
+          "startTime": "12:30",
+          "startZone": "CET",
+          "title": "Park Güell",
+          "description": "Proposed visit. Tickets have not been booked."
+        },
+        {
+          "id": "casa-batllo",
+          "category": "sightseeing",
+          "status": "tentative",
+          "startTime": "16:30",
+          "startZone": "CET",
+          "title": "Casa Batlló",
+          "description": "Proposed visit. Tickets have not been booked."
         }
       ]
     },
